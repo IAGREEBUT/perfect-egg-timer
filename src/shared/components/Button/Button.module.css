@@ -1,0 +1,220 @@
+/* Button.module.css */
+.button {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Size variants */
+.button--small {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.button--medium {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.button--large {
+  height: 42px;
+  padding: 0 24px;
+  font-size: 15px;
+  line-height: 26px;
+}
+
+/* Variant styles */
+/* .button--contained {
+  background-color: var(--primary-main);
+  color: var(--primary-contrast-text);
+}
+
+.button--contained:hover {
+  background-color: var(--primary-hover);
+}
+
+.button--contained:active {
+  background-color: var(--primary-active);
+}
+
+.button--outlined {
+  background-color: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.button--outlined:hover {
+  background-color: var(--primary);
+  color: var(--primary-contrast-text);
+}
+
+.button--outlined:active {
+  background-color: var(--primary-active);
+}
+
+.button--text {
+  background-color: transparent;
+  color: var(--primary);
+}
+
+.button--text:hover {
+  background-color: var(--primary-hover-light);
+}
+
+.button--text:active {
+  background-color: var(--primary-active-light);
+}
+
+/* Color variants */
+.button--secondary.button--contained {
+  background-color: var(--secondary);
+  color: var(--secondary-contrast-text);
+}
+
+.button--secondary.button--contained:hover {
+  background-color: var(--secondary-hover);
+}
+
+.button--secondary.button--outlined {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.button--secondary.button--outlined:hover {
+  background-color: var(--secondary);
+  color: var(--secondary-contrast-text);
+}
+
+.button--secondary.button--text {
+  color: var(--secondary);
+}
+
+.button--secondary.button--text:hover {
+  background-color: var(--secondary-hover-light);
+}
+
+.button--error.button--contained {
+  background-color: var(--error);
+  color: var(--error-contrast-text);
+}
+
+.button--error.button--contained:hover {
+  background-color: var(--error-hover);
+}
+
+.button--error.button--outlined {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.button--error.button--outlined:hover {
+  background-color: var(--error);
+  color: var(--error-contrast-text);
+}
+
+.button--error.button--text {
+  color: var(--error);
+}
+
+.button--error.button--text:hover {
+  background-color: var(--error-hover-light);
+}
+
+.button--warning.button--contained {
+  background-color: var(--warning);
+  color: var(--warning-contrast-text);
+}
+
+.button--warning.button--contained:hover {
+  background-color: var(--warning-hover);
+}
+
+.button--warning.button--outlined {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.button--warning.button--outlined:hover {
+  background-color: var(--warning);
+  color: var(--warning-contrast-text);
+}
+
+.button--warning.button--text {
+  color: var(--warning);
+}
+
+.button--warning.button--text:hover {
+  background-color: var(--warning-hover-light);
+}
+
+.button--info.button--contained {
+  background-color: var(--info);
+  color: var(--info-contrast-text);
+}
+
+.button--info.button--contained:hover {
+  background-color: var(--info-hover);
+}
+
+.button--info.button--outlined {
+  border-color: var(--info);
+  color: var(--info);
+}
+
+.button--info.button--outlined:hover {
+  background-color: var(--info);
+  color: var(--info-contrast-text);
+}
+
+.button--info.button--text {
+  color: var(--info);
+}
+
+.button--info.button--text:hover {
+  background-color: var(--info-hover-light);
+}
+
+.button--success.button--contained {
+  background-color: var(--success);
+  color: var(--success-contrast-text);
+}
+
+.button--success.button--contained:hover {
+  background-color: var(--success-hover);
+}
+
+.button--success.button--outlined {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.button--success.button--outlined:hover {
+  background-color: var(--success);
+  color: var(--success-contrast-text);
+}
+
+.button--success.button--text {
+  color: var(--success);
+}
+
+.button--success.button--text:hover {
+  background-color: var(--success-hover-light);
+} */

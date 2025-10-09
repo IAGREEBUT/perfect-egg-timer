@@ -1,5 +1,30 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
+
+@theme {
+  /* primary color */
+  --color-primary: #1976d2; /*automatically create bg-primary, text-primary */
+  /*  --color-primary-dark: #1565c0; DON'T automatically create bg-primary-dark, text-primary-dark */
+
+  /* secondary color */
+  --color-secondary: #9c27b0;
+  --color-secondary-dark: #7b1fa2;
+
+  /* error color */
+  --color-error: #d32f2f;
+  --color-error-dark: #c62828;
+
+  /* warning color */
+  --color-warning: #ef6c00;
+  --color-warning-dark: #e65100;
+
+  /* info color */
+  --color-info: #0288d1;
+  --color-info-dark: #01579b;
+
+  /* success color */
+  --color-success: #2e7d32;
+  --color-success-dark: #1b5e20;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -23,6 +48,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -59,9 +85,10 @@ body {
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-}
+} */
 
 :root {
+  /* 
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -93,10 +120,55 @@ body {
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: oklch(0.708 0 0); */
+
+  /* Material-UI Button Colors from Figma */
+  /* --primary-main: #1976d2;
+  --primary-contrast-text: #ffffff;
+  --primary-hover: #0d47a1;
+  --primary-active: #0d47a1;
+  --primary-hover-light: rgba(25, 118, 210, 0.04);
+  --primary-active-light: rgba(25, 118, 210, 0.12);
+
+  --secondary-main: #9c27b0;
+  --secondary-contrast-text: #ffffff;
+  --secondary-hover: #c2185b;
+  --secondary-active: #7b1fa2;
+  --secondary-hover-light: rgba(220, 0, 78, 0.04);
+  --secondary-active-light: rgba(220, 0, 78, 0.12);
+
+  --error-main: #d32f2f;
+  --error-contrast-text: #ffffff;
+  --error-hover: #c62828;
+  --error-active: #b71c1c;
+  --error-hover-light: rgba(211, 47, 47, 0.04);
+  --error-active-light: rgba(211, 47, 47, 0.12);
+
+  --warning-main: #ef6c00;
+  --warning-contrast-text: #ffffff;
+  --warning-hover: #e65100;
+  --warning-active: #d84315;
+  --warning-hover-light: rgba(237, 108, 2, 0.04);
+  --warning-active-light: rgba(237, 108, 2, 0.12);
+
+  --info-main: #0288d1;
+  --info-contrast-text: #ffffff;
+  --info-hover: #01579b;
+  --info-active: #01579b;
+  --info-hover-light: rgba(2, 136, 209, 0.04);
+  --info-active-light: rgba(2, 136, 209, 0.12);
+
+  --success-main: #2e7d32;
+  --success-contrast-text: #ffffff;
+  --success-hover: #1b5e20;
+  --success-active: #0f4c1a;
+  --success-hover-light: rgba(46, 125, 50, 0.04);
+  --success-active-light: rgba(46, 125, 50, 0.12);
+
+  --border-radius: 4px; */
 }
 
-.dark {
+/* .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -128,13 +200,72 @@ body {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-}
+} */
 
-@layer base {
+/* @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+} */
+
+@import 'tw-animate-css';
+
+/* globals.css */
+
+@layer utilities {
+  /* 클릭 시 동그랗게 퍼지는 Ripple 효과 */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    /* background: color-mix(in oklch, var(--color-primary) 50%, white); */
+    transform: scale(0);
+    opacity: 0.5;
+    animation: none;
+    width: 100px;
+    height: 100px;
+  }
+
+  /* 색상별 ripple 동적 매칭 */
+  .ripple[data-color='primary']::after {
+    background: color-mix(in oklch, var(--color-primary) 50%, white);
+  }
+  .ripple[data-color='secondary']::after {
+    background: color-mix(in oklch, var(--color-secondary) 50%, white);
+  }
+  .ripple[data-color='error']::after {
+    background: color-mix(in oklch, var(--color-error) 50%, white);
+  }
+  .ripple[data-color='warning']::after {
+    background: color-mix(in oklch, var(--color-warning) 50%, white);
+  }
+  .ripple[data-color='info']::after {
+    background: color-mix(in oklch, var(--color-info) 50%, white);
+  }
+  .ripple[data-color='success']::after {
+    background: color-mix(in oklch, var(--color-success) 50%, white);
+  }
+
+  .ripple:active::after {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple-animation 1000ms ease-out forwards;
+  }
+
+  @keyframes ripple-animation {
+    to {
+      transform: translate(-50%, -50%) scale(4);
+      opacity: 0;
+    }
   }
 }
