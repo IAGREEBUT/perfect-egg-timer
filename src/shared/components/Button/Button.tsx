@@ -5,6 +5,33 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import styles from './Button.module.css';
 
+const colorVariants = [
+  'primary',
+  'secondary',
+  'error',
+  'warning',
+  'info',
+  'success',
+] as const;
+
+const compoundVariants = colorVariants.flatMap(color => [
+  {
+    variant: 'contained' as const,
+    color: color,
+    class: `bg-${color} text-white hover:bg-${color}/04 ripple focus-visible:ring-0`,
+  },
+  {
+    variant: 'outlined' as const,
+    color: color,
+    class: `border-${color}/50 text-${color} border bg-white hover:bg-${color}/04 ripple focus-visible:ring-0`,
+  },
+  {
+    variant: 'text' as const,
+    color: color,
+    class: `text-${color} bg-white hover:bg-${color}/04 ripple focus-visible:ring-0`,
+  },
+]);
+
 const buttonVariants = cva(
   'inline-flex items-center justify-center rounded-md transition-colors disabled:pointer-events-none ring-offset-background overflow-hidden font-medium',
   {
@@ -30,104 +57,7 @@ const buttonVariants = cva(
         inherit: '',
       },
     },
-    compoundVariants: [
-      {
-        variant: 'contained',
-        color: 'primary',
-        class: 'bg-primary',
-      },
-      {
-        variant: 'contained',
-        color: 'secondary',
-        class: 'bg-secondary',
-      },
-      {
-        variant: 'contained',
-        color: 'error',
-        class: 'bg-error',
-      },
-      {
-        variant: 'contained',
-        color: 'warning',
-        class: 'bg-warning',
-      },
-      {
-        variant: 'contained',
-        color: 'info',
-        class: 'bg-info',
-      },
-      {
-        variant: 'contained',
-        color: 'success',
-        class: 'bg-success',
-      },
-      //outlined
-      {
-        variant: 'outlined',
-        color: 'primary',
-        class: 'border-primary/50 text-primary',
-      },
-      {
-        variant: 'outlined',
-        color: 'secondary',
-        class: 'border-secondary/50 text-secondary',
-      },
-      {
-        variant: 'outlined',
-        color: 'error',
-        class: 'border-error/50 text-error',
-      },
-      {
-        variant: 'outlined',
-        color: 'warning',
-        class: 'border-warning/50 text-warning',
-      },
-      {
-        variant: 'outlined',
-        color: 'info',
-        class: 'border-info/50 text-info',
-      },
-      {
-        variant: 'outlined',
-        color: 'success',
-        class: 'border-success/50 text-success',
-      },
-      //text
-      {
-        variant: 'text',
-        color: 'primary',
-        class: 'text-primary',
-      },
-      {
-        variant: 'text',
-        color: 'secondary',
-        class: 'text-secondary',
-      },
-
-      {
-        variant: 'text',
-        color: 'error',
-        class: 'text-error',
-      },
-
-      {
-        variant: 'text',
-        color: 'warning',
-        class: 'text-warning',
-      },
-
-      {
-        variant: 'text',
-        color: 'info',
-        class: 'text-info',
-      },
-
-      {
-        variant: 'text',
-        color: 'success',
-        class: 'text-success',
-      },
-    ],
+    compoundVariants: compoundVariants,
     defaultVariants: {
       variant: 'contained',
       size: 'medium',
