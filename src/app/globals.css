@@ -237,22 +237,22 @@ body {
 
   /* 색상별 ripple 동적 매칭 */
   .ripple[data-color='primary']::after {
-    background: color-mix(in oklch, var(--color-primary) 50%, white);
+    background: color-mix(in oklch, var(--color-primary) 30%, white);
   }
   .ripple[data-color='secondary']::after {
-    background: color-mix(in oklch, var(--color-secondary) 50%, white);
+    background: color-mix(in oklch, var(--color-secondary) 30%, white);
   }
   .ripple[data-color='error']::after {
-    background: color-mix(in oklch, var(--color-error) 50%, white);
+    background: color-mix(in oklch, var(--color-error) 30%, white);
   }
   .ripple[data-color='warning']::after {
-    background: color-mix(in oklch, var(--color-warning) 50%, white);
+    background: color-mix(in oklch, var(--color-warning) 30%, white);
   }
   .ripple[data-color='info']::after {
-    background: color-mix(in oklch, var(--color-info) 50%, white);
+    background: color-mix(in oklch, var(--color-info) 30%, white);
   }
   .ripple[data-color='success']::after {
-    background: color-mix(in oklch, var(--color-success) 50%, white);
+    background: color-mix(in oklch, var(--color-success) 30%, white);
   }
 
   .ripple:active::after {
