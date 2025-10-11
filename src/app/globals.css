@@ -30,7 +30,7 @@
 
 * {
   box-sizing: border-box;
-  padding: 0;
+  /* padding: 0; -> 이거 때문에 전체 패딩 0으로 초기화되어서 px- py-안먹는거였음.. */
   margin: 0;
 }
 
@@ -259,7 +259,7 @@ body {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%) scale(0);
-    animation: ripple-animation 1000ms ease-out forwards;
+    animation: ripple-animation 1200ms ease-out forwards;
   }
 
   @keyframes ripple-animation {
