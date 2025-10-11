@@ -10,9 +10,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        contained: 'bg-primary text-white',
-        outlined:
-          'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
+        contained: 'bg-primary text-white ripple focus-visible:ring-0',
+        outlined: 'border bg-white ripple focus-visible:ring-0',
         text: 'hover:bg-accent hover:text-accent-foreground',
       },
       size: {
@@ -34,32 +33,63 @@ const buttonVariants = cva(
       {
         variant: 'contained',
         color: 'primary',
-        class: 'bg-primary text-white ripple focus-visible:ring-0',
+        class: 'bg-primary',
       },
       {
         variant: 'contained',
         color: 'secondary',
-        class: 'bg-secondary text-white ripple focus-visible:ring-0',
+        class: 'bg-secondary',
       },
       {
         variant: 'contained',
         color: 'error',
-        class: 'bg-error text-white ripple focus-visible:ring-0',
+        class: 'bg-error',
       },
       {
         variant: 'contained',
         color: 'warning',
-        class: 'bg-warning text-white ripple focus-visible:ring-0',
+        class: 'bg-warning',
       },
       {
         variant: 'contained',
         color: 'info',
-        class: 'bg-info text-white ripple focus-visible:ring-0',
+        class: 'bg-info',
       },
       {
         variant: 'contained',
         color: 'success',
-        class: 'bg-success text-white ripple focus-visible:ring-0',
+        class: 'bg-success',
+      },
+      //outlined
+      {
+        variant: 'outlined',
+        color: 'primary',
+        class: 'border-primary/50 text-primary',
+      },
+      {
+        variant: 'outlined',
+        color: 'secondary',
+        class: 'border-secondary/50 text-secondary',
+      },
+      {
+        variant: 'outlined',
+        color: 'error',
+        class: 'border-error/50 text-error',
+      },
+      {
+        variant: 'outlined',
+        color: 'warning',
+        class: 'border-warning/50 text-warning',
+      },
+      {
+        variant: 'outlined',
+        color: 'info',
+        class: 'border-info/50 text-info',
+      },
+      {
+        variant: 'outlined',
+        color: 'success',
+        class: 'border-success/50 text-success',
       },
     ],
     defaultVariants: {
@@ -86,6 +116,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       color = 'primary',
       asChild = false,
       label = 'BUTTON',
+      disabled,
       children,
       ...props
     },
