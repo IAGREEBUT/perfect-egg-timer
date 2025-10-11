@@ -11,8 +11,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         contained: 'bg-primary text-white ripple focus-visible:ring-0',
-        outlined: 'border bg-white ripple focus-visible:ring-0',
-        text: 'hover:bg-accent hover:text-accent-foreground',
+        outlined:
+          'border-primary/50 text-primary border bg-white ripple focus-visible:ring-0',
+        text: 'text-primary bg-white ripple focus-visible:ring-0',
       },
       size: {
         small: 'py-1 px-2.5 text-sm',
@@ -90,6 +91,41 @@ const buttonVariants = cva(
         variant: 'outlined',
         color: 'success',
         class: 'border-success/50 text-success',
+      },
+      //text
+      {
+        variant: 'text',
+        color: 'primary',
+        class: 'text-primary',
+      },
+      {
+        variant: 'text',
+        color: 'secondary',
+        class: 'text-secondary',
+      },
+
+      {
+        variant: 'text',
+        color: 'error',
+        class: 'text-error',
+      },
+
+      {
+        variant: 'text',
+        color: 'warning',
+        class: 'text-warning',
+      },
+
+      {
+        variant: 'text',
+        color: 'info',
+        class: 'text-info',
+      },
+
+      {
+        variant: 'text',
+        color: 'success',
+        class: 'text-success',
       },
     ],
     defaultVariants: {
