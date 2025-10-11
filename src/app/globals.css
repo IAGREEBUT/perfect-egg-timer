@@ -7,23 +7,21 @@
 
   /* secondary color */
   --color-secondary: #9c27b0;
-  --color-secondary-dark: #7b1fa2;
 
   /* error color */
   --color-error: #d32f2f;
-  --color-error-dark: #c62828;
 
   /* warning color */
   --color-warning: #ef6c00;
-  --color-warning-dark: #e65100;
 
   /* info color */
   --color-info: #0288d1;
-  --color-info-dark: #01579b;
 
   /* success color */
   --color-success: #2e7d32;
-  --color-success-dark: #1b5e20;
+
+  /* disabled color */
+  --color-disabled: #000000;
 }
 
 @custom-variant dark (&:is(.dark *));

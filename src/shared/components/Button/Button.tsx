@@ -33,13 +33,14 @@ const compoundVariants = colorVariants.flatMap(color => [
 ]);
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md transition-colors disabled:pointer-events-none ring-offset-background overflow-hidden font-medium',
+  'inline-flex items-center justify-center rounded-md transition-colors disabled:pointer-events-none ring-offset-background overflow-hidden font-medium disabled:text-disabled/38',
   {
     variants: {
       variant: {
-        contained: 'bg-primary text-white ripple focus-visible:ring-0',
+        contained:
+          'bg-primary text-white ripple focus-visible:ring-0 disabled:bg-disabled/12',
         outlined:
-          'border-primary/50 text-primary border bg-white ripple focus-visible:ring-0',
+          'border-primary/50 text-primary border bg-white ripple focus-visible:ring-0 disabled:border-disabled/12',
         text: 'text-primary bg-white ripple focus-visible:ring-0',
       },
       size: {
@@ -82,7 +83,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       color = 'primary',
       asChild = false,
       label = 'BUTTON',
-      disabled,
       children,
       ...props
     },
