@@ -5,43 +5,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import styles from './Button.module.css';
 
-const colorVariants = [
-  'primary',
-  'secondary',
-  'error',
-  'warning',
-  'info',
-  'success',
-] as const;
-
-const compoundVariants = colorVariants.flatMap(color => [
-  {
-    variant: 'contained' as const,
-    color: color,
-    class: `bg-${color} text-white hover:bg-${color}/04 ripple focus-visible:ring-0`,
-  },
-  {
-    variant: 'outlined' as const,
-    color: color,
-    class: `border-${color}/50 text-${color} border bg-white hover:bg-${color}/04 ripple focus-visible:ring-0`,
-  },
-  {
-    variant: 'text' as const,
-    color: color,
-    class: `text-${color} bg-white hover:bg-${color}/04 ripple focus-visible:ring-0`,
-  },
-]);
-
 const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md transition-colors disabled:pointer-events-none ring-offset-background overflow-hidden font-medium disabled:text-disabled/38',
+  'rounded-md transition-colors font-medium disabled:text-disabled/38',
   {
     variants: {
       variant: {
         contained:
-          'bg-primary text-white ripple focus-visible:ring-0 disabled:bg-disabled/12',
+          'bg-primary text-white shadow-sm hover:shadow-lg hover:bg-[var(--color-primary-dark)] focus-visible:shadow-md disabled:bg-disabled/12',
         outlined:
-          'border-primary/50 text-primary border bg-white ripple focus-visible:ring-0 disabled:border-disabled/12',
-        text: 'text-primary bg-white ripple focus-visible:ring-0',
+          'border-primary/50 text-primary border bg-white disabled:border-disabled/12',
+        text: 'text-primary bg-white',
       },
       size: {
         small: 'py-1 px-2.5 text-sm',
@@ -58,7 +31,100 @@ const buttonVariants = cva(
         inherit: '',
       },
     },
-    compoundVariants: compoundVariants,
+    compoundVariants: [
+      {
+        variant: 'contained',
+        color: 'primary',
+        class: 'bg-primary hover:bg-[var(--color-primary-dark)]',
+      },
+      {
+        variant: 'contained',
+        color: 'secondary',
+        class: 'bg-secondary hover:bg-[var(--color-secondary-dark)]',
+      },
+      {
+        variant: 'contained',
+        color: 'error',
+        class: 'bg-error hover:bg-[var(--color-error-dark)]',
+      },
+      {
+        variant: 'contained',
+        color: 'warning',
+        class: 'bg-warning hover:bg-[var(--color-warning-dark)]',
+      },
+      {
+        variant: 'contained',
+        color: 'info',
+        class: 'bg-info hover:bg-[var(--color-info-dark)]',
+      },
+      {
+        variant: 'contained',
+        color: 'success',
+        class: 'bg-success hover:bg-[var(--color-success-dark)]',
+      },
+      // outlined
+      {
+        variant: 'outlined',
+        color: 'primary',
+        class: 'border-primary/50 text-primary hover:bg-primary/4',
+      },
+      {
+        variant: 'outlined',
+        color: 'secondary',
+        class: 'border-secondary/50 text-secondary hover:bg-secondary/4',
+      },
+      {
+        variant: 'outlined',
+        color: 'error',
+        class: 'border-error/50 text-error hover:bg-error/4',
+      },
+      {
+        variant: 'outlined',
+        color: 'warning',
+        class: 'border-warning/50 text-warning hover:bg-warning/4',
+      },
+      {
+        variant: 'outlined',
+        color: 'info',
+        class: 'border-info/50 text-info hover:bg-info/4',
+      },
+      {
+        variant: 'outlined',
+        color: 'success',
+        class: 'border-success/50 text-success hover:bg-success/4',
+      },
+      // text
+      {
+        variant: 'text',
+        color: 'primary',
+        class: 'text-primary hover:bg-primary/4',
+      },
+      {
+        variant: 'text',
+        color: 'secondary',
+        class: 'text-secondary hover:bg-secondary/4',
+      },
+      {
+        variant: 'text',
+        color: 'error',
+        class: 'text-error hover:bg-error/4',
+      },
+      {
+        variant: 'text',
+        color: 'warning',
+        class: 'text-warning hover:bg-warning/4',
+      },
+      {
+        variant: 'text',
+        color: 'info',
+        class: 'text-info hover:bg-info/4',
+      },
+      {
+        variant: 'text',
+        color: 'success',
+        class: 'text-success hover:bg-success/4',
+      },
+    ],
     defaultVariants: {
       variant: 'contained',
       size: 'medium',
@@ -92,7 +158,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         data-color={color}
-        className={cn(buttonVariants({ variant, color, size }), className)}
+        className={cn(
+          styles.button,
+          buttonVariants({ variant, color, size }),
+          className
+        )}
         ref={ref}
         {...props}
       >

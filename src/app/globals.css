@@ -24,6 +24,16 @@
   --color-disabled: #000000;
 }
 
+:root {
+  /* button hover color */
+  --color-primary-dark: #1565c0;
+  --color-secondary-dark: #7b1fa2;
+  --color-error-dark: #c62828;
+  --color-warning-dark: #e65100;
+  --color-info-dark: #01579b;
+  --color-success-dark: #1b5e20;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 * {
@@ -210,60 +220,3 @@ body {
 } */
 
 @import 'tw-animate-css';
-
-/* globals.css */
-
-@layer utilities {
-  /* 클릭 시 동그랗게 퍼지는 Ripple 효과 */
-  .ripple {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .ripple::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    /* background: color-mix(in oklch, var(--color-primary) 50%, white); */
-    transform: scale(0);
-    opacity: 0.5;
-    animation: none;
-    width: 100px;
-    height: 100px;
-  }
-
-  /* 색상별 ripple 동적 매칭 */
-  .ripple[data-color='primary']::after {
-    background: color-mix(in oklch, var(--color-primary) 30%, white);
-  }
-  .ripple[data-color='secondary']::after {
-    background: color-mix(in oklch, var(--color-secondary) 30%, white);
-  }
-  .ripple[data-color='error']::after {
-    background: color-mix(in oklch, var(--color-error) 30%, white);
-  }
-  .ripple[data-color='warning']::after {
-    background: color-mix(in oklch, var(--color-warning) 30%, white);
-  }
-  .ripple[data-color='info']::after {
-    background: color-mix(in oklch, var(--color-info) 30%, white);
-  }
-  .ripple[data-color='success']::after {
-    background: color-mix(in oklch, var(--color-success) 30%, white);
-  }
-
-  .ripple:active::after {
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    animation: ripple-animation 1200ms ease-out forwards;
-  }
-
-  @keyframes ripple-animation {
-    to {
-      transform: translate(-50%, -50%) scale(4);
-      opacity: 0;
-    }
-  }
-}

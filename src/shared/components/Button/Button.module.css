@@ -1,5 +1,77 @@
 /* Button.module.css */
+
 .button {
+  /* button style */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ripple effect */
+  position: relative;
+  overflow: hidden;
+}
+
+.button:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  box-shadow: none;
+  /* color: color-mix(in oklch, var(--color-disabled) 38%, transparent); */
+  /* background-color: color-mix(in oklch, var(--color-disabled) 12%, transparent); */
+}
+
+.button:focus-visible {
+  box-shadow: none;
+  outline: none;
+}
+
+/* ripple animation */
+.button::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0.5;
+  animation: none;
+  width: 100px;
+  height: 100px;
+}
+
+/* 색상별 ripple 동적 매칭 */
+.button[data-color='primary']::after {
+  background: color-mix(in oklch, var(--color-primary) 30%, white);
+}
+.button[data-color='secondary']::after {
+  background: color-mix(in oklch, var(--color-secondary) 30%, white);
+}
+.button[data-color='error']::after {
+  background: color-mix(in oklch, var(--color-error) 30%, white);
+}
+.button[data-color='warning']::after {
+  background: color-mix(in oklch, var(--color-warning) 30%, white);
+}
+.button[data-color='info']::after {
+  background: color-mix(in oklch, var(--color-info) 30%, white);
+}
+.button[data-color='success']::after {
+  background: color-mix(in oklch, var(--color-success) 30%, white);
+}
+
+.button:active::after {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple-animation 1200ms ease-out forwards;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+/* .button {
   font-family: 'Roboto', sans-serif;
   font-weight: 500;
   border-radius: 4px;
@@ -8,6 +80,8 @@
   border: none;
   outline: none;
 }
+  
+
 
 .button:focus-visible {
   outline: 2px solid var(--primary);
@@ -17,10 +91,10 @@
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
+} */
 
 /* Size variants */
-.button--small {
+/* .button--small {
   height: 30px;
   padding: 0 12px;
   font-size: 13px;
@@ -39,7 +113,7 @@
   padding: 0 24px;
   font-size: 15px;
   line-height: 26px;
-}
+} */
 
 /* Variant styles */
 /* .button--contained {
@@ -84,7 +158,7 @@
 }
 
 /* Color variants */
-.button--secondary.button--contained {
+/* .button--secondary.button--contained {
   background-color: var(--secondary);
   color: var(--secondary-contrast-text);
 }
