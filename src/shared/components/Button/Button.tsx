@@ -10,11 +10,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        contained:
-          'bg-primary text-white shadow-sm hover:shadow-lg hover:bg-[var(--color-primary-dark)] focus-visible:shadow-md disabled:bg-disabled/12',
+        contained: `${styles.shadow} bg-primary text-white hover:bg-[var(--color-primary-dark)] focus-visible:shadow-md disabled:bg-disabled/12`,
         outlined:
-          'border-primary/50 text-primary border bg-white disabled:border-disabled/12',
-        text: 'text-primary bg-white',
+          'border-primary/50 text-primary border bg-white shadow-none disabled:border-disabled/12',
+        text: 'text-primary bg-white shadow-none',
       },
       size: {
         small: 'py-1 px-2.5 text-sm',
