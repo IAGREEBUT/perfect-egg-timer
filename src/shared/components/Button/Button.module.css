@@ -77,6 +77,9 @@
 .button[data-color='success']::after {
   background: color-mix(in oklch, var(--color-success) 30%, white);
 }
+.button[data-color='inherit']::after {
+  background: color-mix(in oklch, var(--color-black) 30%, white);
+}
 
 .button:active::after {
   left: 50%;

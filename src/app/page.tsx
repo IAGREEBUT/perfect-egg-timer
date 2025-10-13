@@ -10,6 +10,7 @@ export default function ButtonDemo() {
     'warning',
     'info',
     'success',
+    'inherit',
   ] as const;
 
   return (
@@ -24,7 +25,6 @@ export default function ButtonDemo() {
             Comprehensive showcase of all button variants, sizes, and colors
           </p>
         </div>
-
         {/* Size Variants */}
         <section className="space-y-6">
           <h2 className="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2">
@@ -34,7 +34,7 @@ export default function ButtonDemo() {
             <div className="flex items-center gap-6">
               {sizes.map(size => (
                 <div key={size} className="text-center space-y-2">
-                  <Button variant="contained" color="primary" size={size}>
+                  <Button variant="outlined" color="primary" size={size}>
                     {size.charAt(0).toUpperCase() + size.slice(1)} Button
                   </Button>
                   <p className="text-sm text-gray-500 capitalize">{size}</p>
@@ -124,14 +124,14 @@ export default function ButtonDemo() {
                   Size Comparison
                 </h3>
                 <div className="space-y-3">
-                  <Button variant="contained" color="success" size="small">
-                    Small Success
+                  <Button variant="contained" color="inherit" size="small">
+                    Small Inherit
                   </Button>
-                  <Button variant="contained" color="success" size="medium">
-                    Medium Success
+                  <Button variant="outlined" color="inherit" size="medium">
+                    Medium Inherit
                   </Button>
-                  <Button variant="contained" color="success" size="large">
-                    Large Success
+                  <Button variant="text" color="inherit" size="large">
+                    Large Inherit
                   </Button>
                 </div>
               </div>

@@ -61,6 +61,12 @@ const buttonVariants = cva(
         color: 'success',
         class: 'bg-success hover:bg-[var(--color-success-dark)]',
       },
+      {
+        variant: 'contained',
+        color: 'inherit',
+        class:
+          'bg-inherit text-[var(--color-black)] hover:bg-[var(--color-inherit-dark)]',
+      },
       // outlined
       {
         variant: 'outlined',
@@ -92,6 +98,11 @@ const buttonVariants = cva(
         color: 'success',
         class: 'border-success/50 text-success hover:bg-success/4',
       },
+      {
+        variant: 'outlined',
+        color: 'inherit',
+        class: 'border-black text-black hover:bg-black/4',
+      },
       // text
       {
         variant: 'text',
@@ -122,6 +133,11 @@ const buttonVariants = cva(
         variant: 'text',
         color: 'success',
         class: 'text-success hover:bg-success/4',
+      },
+      {
+        variant: 'text',
+        color: 'inherit',
+        class: 'text-black hover:bg-black/4',
       },
     ],
     defaultVariants: {
