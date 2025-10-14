@@ -1,69 +1,99 @@
-import React from 'react';
+'use client';
 
-function Block({ title, image }: { title: string; image: string }) {
+import React from 'react';
+import { useState } from 'react';
+import { Button } from '@/shared/components/Button/Button';
+
+const countries = [
+  {
+    id: 1,
+    name: 'Australia',
+    image: 'https://flagcdn.com/au.svg',
+  },
+  {
+    id: 2,
+    name: 'Brazil',
+    image: 'https://flagcdn.com/br.svg',
+  },
+  {
+    id: 3,
+    name: 'Canada',
+    image: 'https://flagcdn.com/ca.svg',
+  },
+  {
+    id: 4,
+    name: 'Europe',
+    image: 'https://flagcdn.com/eu.svg',
+  },
+  {
+    id: 5,
+    name: 'Japan',
+    image: 'https://flagcdn.com/jp.svg',
+  },
+  {
+    id: 6,
+    name: 'Korea',
+    image: 'https://flagcdn.com/kr.svg',
+  },
+  {
+    id: 7,
+    name: 'South Africa',
+    image: 'https://flagcdn.com/za.svg',
+  },
+  {
+    id: 8,
+    name: 'Thailand',
+    image: 'https://flagcdn.com/th.svg',
+  },
+  {
+    id: 9,
+    name: 'US',
+    image: 'https://flagcdn.com/us.svg',
+  },
+  {
+    id: 10,
+    name: 'Others',
+    image: '',
+  },
+];
+
+function Block({
+  title,
+  image,
+  selected,
+  handleClick,
+}: {
+  title: string;
+  image: string;
+  selected: boolean;
+  handleClick: () => void;
+}) {
   return (
-    <div
-      className="flex flex-col bg-white rounded-lg shadow-md items-center justify-center gap-1"
+    <button
+      className={`flex flex-col items-center justify-center gap-1 rounded-lg shadow-md hover:bg-black/4 transition-colors ${
+        selected
+          ? 'border-2 border-warning/50 bg-warning/4'
+          : 'border-none bg-white'
+      }`}
       style={{ aspectRatio: '1 / 1' }}
+      onClick={handleClick}
     >
-      <img
-        src={image}
-        alt={title}
-        className="w-8 h-8 rounded-full object-cover"
-      />
+      {image === '' ? (
+        <div className="w-1/3 aspect-square rounded-full bg-gray-300" />
+      ) : (
+        <img
+          src={image}
+          alt={title}
+          className="w-1/3 aspect-square rounded-full object-cover"
+        />
+      )}
       <h2 className="text-md font-medium text-center">{title}</h2>
-    </div>
+    </button>
   );
 }
 
 export default function Setting() {
-  const countries = [
-    {
-      id: 1,
-      name: 'US',
-      image: 'https://flagcdn.com/us.svg',
-    },
-    {
-      id: 2,
-      name: 'Canada',
-      image: 'https://flagcdn.com/ca.svg',
-    },
-    {
-      id: 3,
-      name: 'Europe',
-      image: 'https://flagcdn.com/eu.svg',
-    },
-    {
-      id: 4,
-      name: 'Australia',
-      image: 'https://flagcdn.com/au.svg',
-    },
-    {
-      id: 5,
-      name: 'Brazil',
-      image: 'https://flagcdn.com/br.svg',
-    },
-    {
-      id: 6,
-      name: 'Thailand',
-      image: 'https://flagcdn.com/th.svg',
-    },
-    {
-      id: 7,
-      name: 'Japan',
-      image: 'https://flagcdn.com/jp.svg',
-    },
-    {
-      id: 8,
-      name: 'Korea',
-      image: 'https://flagcdn.com/kr.svg',
-    },
-    {
-      id: 9,
-      name: 'South Africa',
-      image: 'https://flagcdn.com/za.svg',
-    },
-  ];
+  const [selectedCountry, setSelectedCountry] = useState<string>('');
 
   return (
     <div className="flex flex-col h-screen bg-background">
@@ -77,12 +107,22 @@ export default function Setting() {
               key={country.id}
               title={country.name}
               image={country.image}
+              selected={selectedCountry === country.name}
+              handleClick={() => setSelectedCountry(country.name)}
             />
           ))}
         </div>
       </main>
-      <nav className="h-16 flex items-center justify-around border-t">
-        Bottom Nav
+      <nav className="h-22 flex items-center justify-around border-t p-3">
+        {selectedCountry && (
+          <Button
+            variant="contained"
+            size="large"
+            color="warning"
+            label="Next"
+            className="w-full h-full"
+          />
+        )}
       </nav>
     </div>
   );
