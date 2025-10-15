@@ -16,7 +16,7 @@ export default function DemoSlider() {
         step={1}
         variant="continuous"
         size="medium"
-        color="primary"
+        color="warning"
         disabled
       />
       <Slider

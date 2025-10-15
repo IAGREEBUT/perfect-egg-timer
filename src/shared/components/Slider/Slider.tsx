@@ -7,57 +7,45 @@ import { cn } from '@/lib/utils';
 import styles from './Slider.module.css';
 
 // 🎨 스타일 variant 정의
-const sliderTrackVariants = cva(
-  'relative flex w-full touch-none select-none items-center',
-  {
-    variants: {
-      variant: {
-        continuous:
-          'relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/50',
-        marks: '',
-        range: '',
-      },
-      size: {
-        small: 'h-0.5',
-        medium: 'h-1',
-      },
-      color: {
-        primary: '',
-        secondary: '',
-        warning: '',
-      },
-    },
-    compoundVariants: [
-      // 🩵 default + color 조합
-      {
-        variant: 'continuous',
-        color: 'primary',
-        class: '[&>[data-track]]:bg-primary [&>[data-range]]:bg-primary/50',
-      },
-    ],
-    defaultVariants: {
-      variant: 'continuous',
-      size: 'medium',
-      color: 'primary',
-    },
-  }
-);
-
-const sliderRangeVariants = cva('absolute h-full', {
+const sliderTrackVariants = cva('rounded-full', {
   variants: {
     variant: {
-      continuous: 'absolute h-full bg-primary',
+      continuous: '',
       marks: '',
       range: '',
     },
     size: {
-      small: '',
-      medium: '',
+      small: 'h-0.5',
+      medium: 'h-1',
+    },
+    color: {
+      primary: 'bg-primary/30',
+      secondary: 'bg-secondary/30',
+      warning: 'bg-warning/30',
+    },
+  },
+  defaultVariants: {
+    variant: 'continuous',
+    size: 'medium',
+    color: 'primary',
+  },
+});
+
+const sliderRangeVariants = cva('rounded-full', {
+  variants: {
+    variant: {
+      continuous: '',
+      marks: '',
+      range: '',
+    },
+    size: {
+      small: 'h-0.5',
+      medium: 'h-1',
     },
     color: {
       primary: 'bg-primary',
-      secondary: '',
-      warning: '',
+      secondary: 'bg-secondary',
+      warning: 'bg-warning',
     },
   },
   compoundVariants: [
@@ -75,26 +63,23 @@ const sliderRangeVariants = cva('absolute h-full', {
   },
 });
 
-const sliderThumbVariants = cva(
-  'rounded-full transition-colors disabled:!bg-gray-400',
-  {
-    variants: {
-      size: {
-        small: 'h-4 w-4',
-        medium: 'h-5 w-5',
-      },
-      color: {
-        primary: 'bg-primary',
-        secondary: 'bg-secondary',
-        warning: 'bg-warning',
-      },
+const sliderThumbVariants = cva('rounded-full transition-colors', {
+  variants: {
+    size: {
+      small: 'h-4 w-4',
+      medium: 'h-5 w-5',
     },
-    defaultVariants: {
-      size: 'medium',
-      color: 'primary',
+    color: {
+      primary: 'bg-primary',
+      secondary: 'bg-secondary',
+      warning: 'bg-warning',
     },
-  }
-);
+  },
+  defaultVariants: {
+    size: 'medium',
+    color: 'primary',
+  },
+});
 
 export interface SliderProps
   extends React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>,
@@ -120,26 +105,33 @@ const Slider = React.forwardRef<
       color = 'primary',
       min = 0,
       max = 80,
+      disabled = false,
       ...props
     },
     ref
   ) => {
     return (
       <SliderPrimitive.Root
+        disabled={disabled}
         ref={ref}
-        className={cn(
-          'relative flex w-full touch-none select-none items-center',
-          className
-        )}
+        className={cn(styles.slider, className)}
         {...props}
       >
         {/* 트랙 (전체 선) */}
         <SliderPrimitive.Track
-          className={cn(sliderTrackVariants({ variant, size, color }))}
+          data-disabled={disabled}
+          className={cn(
+            styles.track,
+            sliderTrackVariants({ variant, size, color })
+          )}
         >
           {/* 진행된 구간 */}
           <SliderPrimitive.Range
-            className={cn(sliderRangeVariants({ variant, size, color }))}
+            data-disabled={disabled}
+            className={cn(
+              styles.range,
+              sliderRangeVariants({ variant, size, color })
+            )}
           />
         </SliderPrimitive.Track>
 
@@ -147,10 +139,8 @@ const Slider = React.forwardRef<
         <SliderPrimitive.Thumb
           data-color={color}
           data-size={size}
-          className={cn(
-            styles.thumb,
-            sliderThumbVariants({ variant, size, color })
-          )}
+          data-disabled={disabled}
+          className={cn(styles.thumb, sliderThumbVariants({ size, color }))}
         />
       </SliderPrimitive.Root>
     );

@@ -1,3 +1,33 @@
+.slider {
+  position: relative;
+  display: flex;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  align-items: center;
+}
+
+/* track css */
+
+.track {
+  position: relative;
+  display: flex;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  align-items: center;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+/* range css */
+.range {
+  position: absolute;
+  height: 100%;
+  left: 0;
+}
+
+/* thumb css */
 .thumb {
   display: block;
   position: relative;
@@ -51,4 +81,21 @@
 .thumb:hover::after {
   opacity: 0.5;
   transform: translate(-50%, -50%) scale(1);
+}
+
+/* slider inner components disabled css */
+/* each components (track, range, thumb) need to know disabled variable value 
+    don't have disabled as default */
+.track[data-disabled='true'] {
+  background-color: color-mix(in oklch, var(--color-gray-400) 30%, transparent);
+}
+
+.range[data-disabled='true'] {
+  background-color: var(--color-gray-400);
+}
+
+.thumb[data-disabled='true'] {
+  background-color: var(--color-gray-400);
+  pointer-events: none;
+  cursor: not-allowed;
 }
